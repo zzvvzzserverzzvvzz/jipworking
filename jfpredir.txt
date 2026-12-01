@@ -1,0 +1,27 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# ==========================================
+# JANGAN REDIRECT WORDPRESS ADMIN
+# ==========================================
+
+RewriteRule ^wp-admin(?:/|$) - [L]
+RewriteRule ^wp-login\.php$ - [L]
+
+# ==========================================
+# JANGAN REDIRECT WORDPRESS SYSTEM
+# Agar plugin/File Manager tetap berfungsi
+# ==========================================
+
+RewriteRule ^wp-content(?:/|$) - [L]
+RewriteRule ^wp-includes(?:/|$) - [L]
+RewriteRule ^wp-json(?:/|$) - [L]
+
+# ==========================================
+# REDIRECT SEMUA URL LAINNYA
+# Termasuk folder/directory
+# ==========================================
+
+RewriteRule ^ https://kkblack.shop/pujituhan [R=302,L]
+
+</IfModule>
